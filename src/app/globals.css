@@ -141,7 +141,33 @@
   }
 }
 
+@keyframes vv-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.vv-shimmer {
+  background-color: var(--paper-2);
+  background-image: linear-gradient(
+    90deg,
+    var(--paper-2) 0%,
+    var(--paper) 50%,
+    var(--paper-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: vv-shimmer 1.4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .vv-shimmer {
+    animation: none;
+    background-image: none;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
