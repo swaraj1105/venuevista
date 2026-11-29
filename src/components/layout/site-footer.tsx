@@ -93,7 +93,7 @@ export function SiteFooter() {
       </div>
 
       <div aria-hidden="true" className="overflow-hidden border-t border-line pt-4 select-none">
-        <p className="-mb-[0.22em] text-center font-display text-[clamp(4.5rem,17vw,14rem)] font-light leading-[0.82] tracking-[-0.03em] text-ink-3">
+        <p className="-mb-[0.22em] text-center font-display text-[clamp(4.5rem,17vw,14rem)] font-light leading-[0.82] tracking-[-0.03em] text-ink/[0.07]">
           Venue<span className="italic">Vista</span>
         </p>
       </div>

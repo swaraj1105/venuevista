@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useLenis } from 'lenis/react';
 import { SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -57,18 +57,6 @@ function FilterControls({
   onChangeFilter,
   compact = false,
 }: FilterControlsProps) {
-  const guestsSliderRef = useRef<HTMLDivElement>(null);
-  const budgetSliderRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    guestsSliderRef.current
-      ?.querySelector('[role="slider"]')
-      ?.setAttribute('aria-label', 'Guest count');
-    budgetSliderRef.current
-      ?.querySelector('[role="slider"]')
-      ?.setAttribute('aria-label', 'Maximum price per plate in rupees');
-  }, []);
-
   const guestsLabel =
     filters.guests === null ? 'Any' : `${filters.guests} guests`;
   const budgetLabel =
@@ -168,17 +156,15 @@ function FilterControls({
             ) : null}
           </div>
         </div>
-        <div ref={guestsSliderRef}>
-          <Slider
-            min={GUESTS_MIN}
-            max={GUESTS_MAX}
-            step={GUESTS_STEP}
-            value={[filters.guests ?? GUESTS_MIN]}
-            onValueChange={([value]) => onChangeFilter('guests', value)}
-            aria-label="Guest count"
-            className="py-2"
-          />
-        </div>
+        <Slider
+          min={GUESTS_MIN}
+          max={GUESTS_MAX}
+          step={GUESTS_STEP}
+          value={[filters.guests ?? GUESTS_MIN]}
+          onValueChange={([value]) => onChangeFilter('guests', value)}
+          aria-label="Guest count"
+          className="py-2"
+        />
       </div>
 
       <div className={compact ? 'space-y-3' : 'col-span-6 space-y-2.5'}>
@@ -190,19 +176,17 @@ function FilterControls({
             {budgetLabel}
           </span>
         </div>
-        <div ref={budgetSliderRef}>
-          <Slider
-            min={BUDGET_MIN}
-            max={BUDGET_MAX}
-            step={BUDGET_STEP}
-            value={[filters.budget ?? BUDGET_MAX]}
-            onValueChange={([value]) =>
-              onChangeFilter('budget', value >= BUDGET_MAX ? null : value)
-            }
-            aria-label="Maximum price per plate in rupees"
-            className="py-2"
-          />
-        </div>
+        <Slider
+          min={BUDGET_MIN}
+          max={BUDGET_MAX}
+          step={BUDGET_STEP}
+          value={[filters.budget ?? BUDGET_MAX]}
+          onValueChange={([value]) =>
+            onChangeFilter('budget', value >= BUDGET_MAX ? null : value)
+          }
+          aria-label="Maximum price per plate in rupees"
+          className="py-2"
+        />
       </div>
     </div>
   );
