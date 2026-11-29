@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { Categories } from '@/components/sections/categories';
 import { CompareBar } from '@/components/sections/compare/compare-bar';
 import { CompareTable } from '@/components/sections/compare/compare-table';
+import { EnquirySection } from '@/components/sections/enquiry/enquiry-section';
 import { Explorer } from '@/components/sections/explorer/explorer';
 import { GridSkeleton } from '@/components/sections/explorer/grid-skeleton';
 import { FeaturedVenues } from '@/components/sections/featured-venues';
@@ -62,7 +63,7 @@ export default function HomePage() {
 
         <HowItWorks />
         <Testimonials />
-        <div id="enquire" className="scroll-mt-24" />
+        <EnquirySection />
       </main>
 
       <CompareBar />
