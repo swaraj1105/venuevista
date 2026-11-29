@@ -211,7 +211,7 @@ export function Hero() {
                 alt={primaryVenue.images[0].alt}
                 priority
                 aspectClassName="aspect-[4/5] lg:aspect-[3/4]"
-                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 44vw, 38vw"
+                sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 44vw, 38vw"
               />
             </motion.div>
 

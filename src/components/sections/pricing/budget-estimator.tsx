@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,6 +32,7 @@ const INITIAL_GUESTS = clampGuests(150, INITIAL_VENUE.capacity);
 export function BudgetEstimator() {
   const { selectVenueForEnquiry } = useEnquiryIntent();
   const shouldReduceMotion = useReducedMotion();
+  const guestSliderRef = useRef<HTMLDivElement>(null);
 
   const [selectedVenueId, setSelectedVenueId] = useState<string>(
     INITIAL_VENUE.id,
@@ -40,6 +41,12 @@ export function BudgetEstimator() {
   const [guestInput, setGuestInput] = useState<string>(String(INITIAL_GUESTS));
   const [tierId, setTierId] = useState<PackageTierId>('signature');
   const [targetBudgetInput, setTargetBudgetInput] = useState<string>('');
+
+  useEffect(() => {
+    guestSliderRef.current
+      ?.querySelector('[role="slider"]')
+      ?.setAttribute('aria-label', 'Estimator guest count');
+  }, []);
 
   const selectedVenue = useMemo(
     () =>
@@ -179,14 +186,16 @@ export function BudgetEstimator() {
             />
           </div>
 
-          <Slider
-            aria-label="Guest count"
-            min={selectedVenue.capacity.min}
-            max={selectedVenue.capacity.max}
-            step={5}
-            value={[guests]}
-            onValueChange={handleSliderChange}
-          />
+          <div ref={guestSliderRef}>
+            <Slider
+              aria-label="Guest count"
+              min={selectedVenue.capacity.min}
+              max={selectedVenue.capacity.max}
+              step={5}
+              value={[guests]}
+              onValueChange={handleSliderChange}
+            />
+          </div>
         </div>
 
         <div className="space-y-2">
