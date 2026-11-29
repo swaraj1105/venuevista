@@ -84,8 +84,8 @@ export function CompareTable() {
               </p>
               {selectedVenues.length === 1 ? (
                 <p className="text-sm text-ink-3">
-                  {selectedVenues[0].name} is shortlisted — select at least one
-                  more venue to compare side by side.
+                  {selectedVenues[0].name} is shortlisted &mdash; select at least
+                  one more venue to compare side by side.
                 </p>
               ) : null}
             </div>
@@ -99,7 +99,7 @@ export function CompareTable() {
             </Button>
           </div>
         ) : (
-          <div className="mt-10 overflow-x-auto snap-x snap-mandatory border-y border-line">
+          <div className="mt-10 overflow-x-auto scroll-pl-36 snap-x snap-proximity border-y border-line sm:scroll-pl-44">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">
                 Side-by-side comparison of selected venues
@@ -108,7 +108,7 @@ export function CompareTable() {
                 <tr className="border-b border-line">
                   <th
                     scope="col"
-                    className="sticky left-0 z-10 w-36 bg-paper py-5 pr-4 align-bottom text-xs font-semibold uppercase tracking-[0.14em] text-ink-3 sm:w-44"
+                    className="sticky left-0 z-10 w-36 min-w-36 bg-paper py-5 pr-4 align-bottom text-xs font-semibold uppercase tracking-[0.14em] text-ink-3 sm:w-44 sm:min-w-44"
                   >
                     Specification
                   </th>
@@ -186,7 +186,7 @@ export function CompareTable() {
                   </th>
                   {selectedVenues.map((venue) => (
                     <td key={venue.id} className="px-4 py-4 text-ink">
-                      {venue.capacity.min}–{venue.capacity.max} guests
+                      {venue.capacity.min}&ndash;{venue.capacity.max} guests
                     </td>
                   ))}
                 </tr>
