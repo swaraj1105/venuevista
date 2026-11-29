@@ -1,25 +1,26 @@
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { Categories } from '@/components/sections/categories';
+import { FeaturedVenues } from '@/components/sections/featured-venues';
+import { Hero } from '@/components/sections/hero';
+import { HowItWorks } from '@/components/sections/how-it-works';
+import { Testimonials } from '@/components/sections/testimonials';
 
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <SiteHeader />
 
-      <main
-        id="main-content"
-        className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 py-20 md:px-8 lg:px-12"
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-deep">
-          01 — Foundation Ready
-        </p>
-        <div className="mt-4 h-px w-16 bg-brass" aria-hidden="true" />
-        <h1 className="mt-6 max-w-3xl font-display text-[clamp(3rem,8vw+1rem,7.5rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink">
-          Curated spaces for gatherings worth remembering.
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-[1.7] text-ink-2">
-          VenueVista foundation is active with Fraunces display typography, Hanken Grotesk body copy, and strict security headers.
-        </p>
+      <main id="main-content" className="flex-1">
+        <Hero />
+        <Categories />
+        <FeaturedVenues />
+        <div id="explorer" className="scroll-mt-24" />
+        <div id="compare" className="scroll-mt-24" />
+        <div id="packages" className="scroll-mt-24" />
+        <HowItWorks />
+        <Testimonials />
+        <div id="enquire" className="scroll-mt-24" />
       </main>
 
       <SiteFooter />
