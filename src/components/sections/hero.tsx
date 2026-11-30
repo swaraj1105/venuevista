@@ -84,7 +84,7 @@ function HeroSearch() {
           <Select value={eventType} onValueChange={setEventType}>
             <SelectTrigger
               id="hero-event-type"
-              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0"
+              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
             >
               <SelectValue placeholder="Any event" />
             </SelectTrigger>
@@ -109,7 +109,7 @@ function HeroSearch() {
           <Select value={city} onValueChange={setCity}>
             <SelectTrigger
               id="hero-city"
-              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0"
+              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
             >
               <SelectValue placeholder="All cities" />
             </SelectTrigger>
@@ -140,7 +140,7 @@ function HeroSearch() {
             placeholder="e.g. 150"
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className="h-11 rounded-none border-0 border-b border-input bg-transparent px-0 text-base text-ink placeholder:text-ink-3 focus-visible:border-forest focus-visible:ring-0"
+            className="h-11 rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! px-0 text-base text-ink placeholder:text-ink-3 focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
           />
         </div>
 
@@ -165,17 +165,20 @@ export function Hero() {
       className="mx-auto w-full max-w-7xl px-5 pt-8 pb-16 md:px-8 md:pt-12 md:pb-24 lg:px-12 lg:pt-16"
     >
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
+        <div className="relative z-10 lg:col-span-7">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-deep">
             Venue discovery, India
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-5 font-display text-[clamp(3rem,8vw+1rem,7.5rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+            className="mt-5 font-display text-[clamp(3rem,7.7vw+1rem,7.15rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
           >
             {HEADLINE_WORDS.map((word, index) => (
-              <span key={word} className="mr-[0.22em] inline-block overflow-hidden align-bottom last:mr-0">
+              <span
+                key={word}
+                className="mr-[0.22em] inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom last:mr-0"
+              >
                 <motion.span
                   className="inline-block"
                   initial={{ y: 12 }}
