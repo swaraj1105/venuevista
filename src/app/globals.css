@@ -130,6 +130,17 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Infinite Moving Cards (Aceternity UI). Direction is normal|reverse, set per instance. */
+@theme inline {
+  --animate-scroll: scroll var(--animation-duration, 40s) linear infinite var(--animation-direction, normal);
+
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
