@@ -85,11 +85,14 @@ flowchart TD
     Guards["Origin + Content-Type + Size + Zod + IST + Honeypot"]
     DB["Neon PostgreSQL (app_runtime role via Drizzle HTTP)"]
 
-    Browser -- "GET /" --> WAF --> Page
-    Page -. "Reads catalogue" .-> StaticData
-    Browser -- "Client filters, compare, estimator" -.-> StaticData
-    Browser -- "POST /api/enquiries (JSON + Idempotency Key)" --> WAF --> API
-    API --> Guards --> DB
+    Browser -->|"GET /"| WAF
+    WAF --> Page
+    Page -.->|"Reads catalogue"| StaticData
+    Browser -.->|"Client filters, compare, estimator"| StaticData
+    Browser -->|"POST /api/enquiries (JSON + Idempotency Key)"| WAF
+    WAF --> API
+    API --> Guards
+    Guards --> DB
 ```
 
 ## Folder Structure
