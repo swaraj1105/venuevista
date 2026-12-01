@@ -23,7 +23,11 @@ export default function HomePage() {
       <main id="main-content" className="flex-1">
         <Hero />
         <Categories />
-        <FeaturedVenues />
+
+        <section id="featured" className="scroll-mt-24">
+          <FeaturedVenues />
+        </section>
+
         <section
           id="explorer"
           aria-labelledby="explorer-heading"
@@ -63,7 +67,10 @@ export default function HomePage() {
 
         <HowItWorks />
         <Testimonials />
-        <EnquirySection />
+
+        <section id="enquiry" className="scroll-mt-24">
+          <EnquirySection />
+        </section>
       </main>
 
       <CompareBar />
