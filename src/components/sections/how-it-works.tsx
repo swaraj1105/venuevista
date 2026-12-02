@@ -50,7 +50,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative isolate overflow-hidden bg-forest text-paper"
+      className="relative isolate overflow-clip bg-forest text-paper"
     >
       {/* Faint arch outline, echoing the arch used on the photos */}
       <div
