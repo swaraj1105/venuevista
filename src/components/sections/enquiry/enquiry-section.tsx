@@ -30,7 +30,7 @@ export function EnquirySection() {
       className="scroll-mt-24 border-t border-line"
     >
       <div className="bg-forest py-16 text-paper sm:py-20">
-        <div className="mx-auto max-w-[var(--container)] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
           <SectionHeading
             number="08"
             eyebrow="Direct venue desk"
@@ -43,7 +43,7 @@ export function EnquirySection() {
       </div>
 
       <div className="bg-paper-2 py-[var(--section-y)] text-ink">
-        <div className="mx-auto max-w-[var(--container)] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
             <aside className="space-y-8 lg:col-span-5">
               <div>

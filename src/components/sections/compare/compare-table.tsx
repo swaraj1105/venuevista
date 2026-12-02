@@ -67,7 +67,7 @@ export function CompareTable() {
       aria-labelledby="compare-heading"
       className="scroll-mt-24 border-t border-line py-[var(--section-y)]"
     >
-      <div className="mx-auto max-w-[var(--container)] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
         <SectionHeading
           number="04"
           eyebrow="Side-by-side"
