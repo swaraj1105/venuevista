@@ -122,7 +122,7 @@ function FilterControls({
         >
           <SelectTrigger
             id={compact ? 'mobile-filter-city' : 'desktop-filter-city'}
-            className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent px-0 text-sm text-ink shadow-none focus-visible:border-forest focus-visible:ring-0"
+            className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! px-0 text-sm data-[size=default]:h-11 dark:bg-transparent! dark:hover:bg-transparent! text-ink shadow-none focus-visible:border-forest focus-visible:ring-0"
           >
             <SelectValue placeholder="All cities" />
           </SelectTrigger>
