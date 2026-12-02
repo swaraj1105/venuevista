@@ -122,7 +122,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           href={item.link}
           onMouseEnter={() => setHovered(idx)}
           onClick={onItemClick}
-          className="pointer-events-auto relative px-4 py-2 text-ink/70 transition-colors hover:text-ink"
+          className="pointer-events-auto relative px-4 py-2 text-ink/85 transition-colors hover:text-ink"
         >
           {hovered === idx && (
             <motion.div
