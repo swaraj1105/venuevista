@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { ArchImage } from '@/components/shared/arch-image';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -71,20 +71,20 @@ function HeroSearch() {
       initial={{ opacity: 1, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: dur.enter, delay: 0.18, ease: ease.out }}
-      className="mt-10 border-t border-line pt-6"
+      className="mt-10 rounded-2xl border border-paper/25 bg-paper/10 p-5 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.6)] backdrop-blur-md md:p-6"
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.85fr_auto] lg:items-end">
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           <Label
             htmlFor="hero-event-type"
-            className="block text-xs font-semibold uppercase tracking-[0.16em] text-ink-3"
+            className="block text-xs font-semibold uppercase tracking-[0.16em] text-paper/80"
           >
             Event type
           </Label>
           <Select value={eventType} onValueChange={setEventType}>
             <SelectTrigger
               id="hero-event-type"
-              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+              className="h-11 w-full rounded-none border-0 border-b border-paper/50 bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-paper shadow-none focus-visible:border-paper focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper [&_svg]:text-paper/80 [&_[data-slot=select-value]]:text-paper"
             >
               <SelectValue placeholder="Any event" />
             </SelectTrigger>
@@ -99,17 +99,17 @@ function HeroSearch() {
           </Select>
         </div>
 
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           <Label
             htmlFor="hero-city"
-            className="block text-xs font-semibold uppercase tracking-[0.16em] text-ink-3"
+            className="block text-xs font-semibold uppercase tracking-[0.16em] text-paper/80"
           >
             City
           </Label>
           <Select value={city} onValueChange={setCity}>
             <SelectTrigger
               id="hero-city"
-              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+              className="h-11 w-full rounded-none border-0 border-b border-paper/50 bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-paper shadow-none focus-visible:border-paper focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper [&_svg]:text-paper/80 [&_[data-slot=select-value]]:text-paper"
             >
               <SelectValue placeholder="All cities" />
             </SelectTrigger>
@@ -124,10 +124,10 @@ function HeroSearch() {
           </Select>
         </div>
 
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           <Label
             htmlFor="hero-guests"
-            className="block text-xs font-semibold uppercase tracking-[0.16em] text-ink-3"
+            className="block text-xs font-semibold uppercase tracking-[0.16em] text-paper/80"
           >
             Guests
           </Label>
@@ -140,13 +140,13 @@ function HeroSearch() {
             placeholder="e.g. 150"
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className="h-11 rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! px-0 text-base text-ink placeholder:text-ink-3 focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+            className="h-11 rounded-none border-0 border-b border-paper/50 bg-transparent! dark:bg-transparent! px-0 text-base text-paper placeholder:text-paper/60 focus-visible:border-paper focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
           />
         </div>
 
         <Button
           type="submit"
-          className="min-h-11 w-full rounded-full bg-forest px-7 text-sm font-medium text-paper hover:bg-forest-2 md:col-span-2 lg:col-span-1 lg:w-auto"
+          className="min-h-11 w-full rounded-full bg-paper px-7 text-sm font-medium text-forest hover:bg-white md:col-span-2 lg:col-span-1 lg:w-auto"
         >
           Find venues
         </Button>
@@ -156,23 +156,45 @@ function HeroSearch() {
 }
 
 export function Hero() {
-  const primaryVenue = venues[0];
-  const secondaryVenue = venues[4];
+  const heroVenue = venues[0];
+  const heroImage = heroVenue.images[0];
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="mx-auto w-full max-w-7xl px-5 pt-8 pb-16 md:px-8 md:pt-12 md:pb-24 lg:px-12 lg:pt-16"
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-forest text-paper"
     >
-      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="relative z-10 lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-deep">
+      {/* Photo, with a slow zoom. bg-forest above keeps the text readable if it fails to load. */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20"
+        initial={{ scale: 1 }}
+        animate={{ scale: 1.1 }}
+        transition={{ duration: 24, ease: 'linear', repeat: Infinity, repeatType: 'reverse' }}
+      >
+        <Image
+          src={heroImage.src}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(14_26_20/0.82),rgb(14_26_20/0.45)_55%,rgb(14_26_20/0.25)),linear-gradient(to_top,rgb(14_26_20/0.7),transparent_45%)]"
+      />
+
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-12 pb-10 md:px-8 lg:px-12 lg:pt-16">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-light">
             Venue discovery, India
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-5 font-display text-[clamp(3rem,7.7vw+1rem,7.15rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink"
+            className="mt-5 font-display text-[clamp(3rem,7.7vw+1rem,7.15rem)] font-light leading-[0.95] tracking-[-0.02em] text-paper"
           >
             {HEADLINE_WORDS.map((word, index) => (
               <span
@@ -195,74 +217,51 @@ export function Hero() {
             ))}
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-[1.7] text-ink-2">
+          <p className="mt-6 max-w-xl text-lg leading-[1.7] text-paper/85">
             An editorial catalogue of {venues.length} architectural venues across {CITIES.length} Indian cities—from lakeside palaces to sunlit rooftops, priced transparently per plate.
           </p>
 
           <HeroSearch />
         </div>
-
-        <div className="lg:col-span-5">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:relative lg:block">
-            <motion.div
-              initial={{ clipPath: 'inset(8% 0% 0% 0%)' }}
-              animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-              transition={{ duration: dur.hero, ease: ease.out }}
-            >
-              <ArchImage
-                src={primaryVenue.images[0].src}
-                alt={primaryVenue.images[0].alt}
-                priority
-                aspectClassName="aspect-[4/5] lg:aspect-[3/4]"
-                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 44vw, 38vw"
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ clipPath: 'inset(10% 0% 0% 0%)' }}
-              animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-              transition={{ duration: dur.hero, delay: 0.12, ease: ease.out }}
-              className="hidden md:block lg:absolute lg:-bottom-8 lg:-left-10 lg:w-44 lg:border-4 lg:border-paper xl:w-52"
-            >
-              <ArchImage
-                src={secondaryVenue.images[0].src}
-                alt={secondaryVenue.images[0].alt}
-                aspectClassName="aspect-[4/5]"
-                sizes="(max-width: 1023px) 44vw, 208px"
-              />
-            </motion.div>
-          </div>
-        </div>
       </div>
 
-      <dl className="mt-14 grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-3 lg:mt-20">
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-3">
-            Curated catalogue
-          </dt>
-          <dd className="mt-1 font-display text-2xl font-normal text-ink [font-variant-numeric:lining-nums_tabular-nums]">
-            {venues.length} venues
-          </dd>
-        </div>
+      <div className="mx-auto w-full max-w-7xl px-5 pb-8 md:px-8 lg:px-12">
+        <dl className="grid grid-cols-1 gap-6 border-t border-paper/25 pt-6 sm:grid-cols-3 lg:grid-cols-[repeat(3,1fr)_auto] lg:items-end">
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/70">
+              Curated catalogue
+            </dt>
+            <dd className="mt-1 font-display text-2xl font-normal text-paper [font-variant-numeric:lining-nums_tabular-nums]">
+              {venues.length} venues
+            </dd>
+          </div>
 
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-3">
-            Destinations
-          </dt>
-          <dd className="mt-1 font-display text-2xl font-normal text-ink [font-variant-numeric:lining-nums_tabular-nums]">
-            {CITIES.length} cities
-          </dd>
-        </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/70">
+              Destinations
+            </dt>
+            <dd className="mt-1 font-display text-2xl font-normal text-paper [font-variant-numeric:lining-nums_tabular-nums]">
+              {CITIES.length} cities
+            </dd>
+          </div>
 
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-3">
-            Transparent rates
-          </dt>
-          <dd className="mt-1 font-display text-2xl font-normal text-ink">
-            Prices shown per plate
-          </dd>
-        </div>
-      </dl>
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/70">
+              Transparent rates
+            </dt>
+            <dd className="mt-1 font-display text-2xl font-normal text-paper">
+              Prices shown per plate
+            </dd>
+          </div>
+
+          <div className="sm:col-span-3 lg:col-span-1 lg:text-right">
+            <dt className="sr-only">Photo</dt>
+            <dd className="text-xs uppercase tracking-[0.16em] text-paper/70">
+              Pictured: {heroVenue.name}
+            </dd>
+          </div>
+        </dl>
+      </div>
     </section>
   );
 }
