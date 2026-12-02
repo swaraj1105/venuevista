@@ -92,7 +92,7 @@ const FIELD_KEYS = new Set<keyof EnquiryInput>([
 ]);
 
 const UNDERLINE_INPUT =
-  'h-11 w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-2 text-base text-ink placeholder:text-ink-3/70 transition-colors focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring aria-invalid:border-error read-only:opacity-60';
+  'h-11 w-full rounded-none border-0 border-b border-line-strong bg-transparent! px-0 py-2 data-[size=default]:h-11 dark:bg-transparent! dark:hover:bg-transparent! text-base text-ink placeholder:text-ink-3/70 transition-colors focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring aria-invalid:border-error read-only:opacity-60';
 
 const emptySubscribe = () => () => {};
 
@@ -404,7 +404,7 @@ export function EnquiryForm() {
                   aria-describedby={getFieldDescribedBy('venueId', {
                     hasError: Boolean(errors.venueId),
                   })}
-                  className="h-11 w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-2 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-ring/40 aria-invalid:border-error"
+                  className="h-11 w-full rounded-none border-0 border-b border-line-strong bg-transparent! px-0 py-2 data-[size=default]:h-11 dark:bg-transparent! dark:hover:bg-transparent! text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-ring/40 aria-invalid:border-error"
                 >
                   <SelectValue placeholder="Choose a venue" />
                 </SelectTrigger>
@@ -447,7 +447,7 @@ export function EnquiryForm() {
                   aria-describedby={getFieldDescribedBy('eventType', {
                     hasError: Boolean(errors.eventType),
                   })}
-                  className="h-11 w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-2 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-ring/40 aria-invalid:border-error"
+                  className="h-11 w-full rounded-none border-0 border-b border-line-strong bg-transparent! px-0 py-2 data-[size=default]:h-11 dark:bg-transparent! dark:hover:bg-transparent! text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-2 focus-visible:ring-ring/40 aria-invalid:border-error"
                 >
                   <SelectValue placeholder="Choose event type" />
                 </SelectTrigger>

@@ -84,7 +84,7 @@ function HeroSearch() {
           <Select value={eventType} onValueChange={setEventType}>
             <SelectTrigger
               id="hero-event-type"
-              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
             >
               <SelectValue placeholder="Any event" />
             </SelectTrigger>
@@ -109,7 +109,7 @@ function HeroSearch() {
           <Select value={city} onValueChange={setCity}>
             <SelectTrigger
               id="hero-city"
-              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+              className="h-11 w-full rounded-none border-0 border-b border-input bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-ink shadow-none focus-visible:border-forest focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
             >
               <SelectValue placeholder="All cities" />
             </SelectTrigger>
