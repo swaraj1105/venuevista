@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
 import { SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,7 @@ import {
   countActiveFilters,
   type VenueFilters,
 } from '@/lib/filters';
+import { useCompare } from '@/hooks/use-compare';
 import { formatINR } from '@/lib/format';
 import { CITIES, EVENT_TYPES, type City, type EventType } from '@/types/venue';
 
@@ -200,8 +201,30 @@ export function FilterBar({
   onClearAll,
 }: FilterBarProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [explorerInView, setExplorerInView] = useState(false);
+  const scrollToResultsOnClose = useRef(false);
   const lenis = useLenis();
+  const { ids: comparedIds } = useCompare();
   const activeCount = countActiveFilters(filters);
+
+  // The pill only makes sense next to the results, so show it while the
+  // explorer section is on screen (and keep it while its sheet is open).
+  useEffect(() => {
+    const explorer = document.getElementById('explorer');
+    if (!explorer) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setExplorerInView(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(explorer);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const pillVisible = explorerInView || sheetOpen;
 
   function handleSheetOpenChange(nextOpen: boolean) {
     setSheetOpen(nextOpen);
@@ -212,13 +235,42 @@ export function FilterBar({
     }
   }
 
+  // "Show N venues": close the sheet, then take the person to the results.
+  function handleShowResults() {
+    scrollToResultsOnClose.current = true;
+    handleSheetOpenChange(false);
+  }
+
+  function scrollToResults() {
+    const results = document.getElementById('explorer-results');
+    if (!results) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    if (lenis) {
+      lenis.scrollTo(results, { offset: -96, immediate: prefersReducedMotion });
+    } else {
+      results.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+  }
+
   return (
     <>
       <div className="hidden border-y border-line bg-paper py-5 lg:sticky lg:top-16 lg:z-30 lg:block">
         <FilterControls filters={filters} onChangeFilter={onChangeFilter} />
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-4 border-b border-line pb-4">
+      <div
+        id="explorer-results"
+        className="mt-6 flex scroll-mt-24 items-center justify-between gap-4 border-b border-line pb-4"
+      >
         <p
           aria-live="polite"
           className="text-sm text-ink-2 [font-variant-numeric:lining-nums_tabular-nums]"
@@ -242,7 +294,11 @@ export function FilterBar({
         <SheetTrigger asChild>
           <Button
             type="button"
-            className="fixed bottom-5 left-1/2 z-30 min-h-11 -translate-x-1/2 rounded-full bg-forest px-6 text-sm font-medium text-paper shadow-[var(--shadow-float)] hover:bg-forest-2 lg:hidden"
+            inert={!pillVisible}
+            aria-hidden={pillVisible ? undefined : true}
+            className={`fixed left-1/2 z-30 min-h-11 -translate-x-1/2 rounded-full bg-forest px-6 text-sm font-medium text-paper shadow-[var(--shadow-float)] transition-[opacity,translate,bottom] duration-300 hover:bg-forest-2 motion-reduce:transition-none lg:hidden ${
+              comparedIds.length > 0 ? 'bottom-24' : 'bottom-5'
+            } ${pillVisible ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
           >
             <SlidersHorizontal aria-hidden="true" className="mr-2 size-4" />
             {activeCount > 0 ? `Filters (${activeCount})` : 'Filters'}
@@ -252,6 +308,13 @@ export function FilterBar({
         <SheetContent
           side="bottom"
           data-lenis-prevent
+          onCloseAutoFocus={(event) => {
+            if (scrollToResultsOnClose.current) {
+              scrollToResultsOnClose.current = false;
+              event.preventDefault();
+              scrollToResults();
+            }
+          }}
           className="max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-line bg-paper p-6 text-ink"
         >
           <SheetHeader className="p-0 text-left">
@@ -283,7 +346,7 @@ export function FilterBar({
             </Button>
             <Button
               type="button"
-              onClick={() => handleSheetOpenChange(false)}
+              onClick={handleShowResults}
               className="min-h-11 rounded-full bg-forest px-6 text-sm font-medium text-paper hover:bg-forest-2"
             >
               Show {resultCount} {resultCount === 1 ? 'venue' : 'venues'}
