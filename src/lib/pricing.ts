@@ -55,7 +55,7 @@ export const PACKAGE_TIERS: readonly PackageTier[] = [
     inclusions: [
       'Everything in Intimate',
       'Styled floral centerpieces and warm ambient lighting',
-      'Live acoustic ensemble or curated DJ set',
+      'Live acoustic ensemble or DJ set',
     ],
   },
   {

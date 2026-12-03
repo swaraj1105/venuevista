@@ -72,7 +72,7 @@ export function CompareTable() {
           number="05"
           eyebrow="Side-by-side"
           title="Compare venues"
-          description="Weigh capacities, per-plate rates, and included amenities across up to three shortlisted spaces."
+          description="Put up to three venues side by side and compare capacity, price per plate and amenities."
           headingId="compare-heading"
         />
 

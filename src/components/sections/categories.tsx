@@ -80,8 +80,8 @@ export function Categories() {
       <SectionHeading
         number="02"
         eyebrow="Event categories"
-        title="Gathered by occasion."
-        description="Select a gathering format to filter the catalogue and jump straight into matching spaces."
+        title="Find a venue by event type."
+        description="Pick an event type and the catalogue below shows only the venues that suit it."
         headingId="categories-heading"
       />
 

@@ -19,7 +19,7 @@ export default function NotFound() {
           This courtyard leads nowhere.
         </h1>
         <p className="mt-4 max-w-lg text-base leading-[1.65] text-ink-2">
-          The page you requested does not exist or may have moved. Return to the main collection to explore curated venues.
+          The page you requested does not exist or may have moved. Go back to the home page to browse venues.
         </p>
         <Link
           href="/"

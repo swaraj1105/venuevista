@@ -49,7 +49,7 @@ export function Testimonials() {
           <SectionHeading
             number="08"
             eyebrow="Host notes"
-            title="Words from past gatherings."
+            title="What hosts say."
             headingId="testimonials-heading"
           />
 
