@@ -40,6 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${fraunces.variable} ${hankenGrotesk.variable}`}
     >
       <body className="min-h-screen bg-paper text-ink antialiased selection:bg-forest selection:text-paper">
