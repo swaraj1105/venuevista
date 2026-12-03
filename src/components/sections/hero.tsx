@@ -194,6 +194,7 @@ export function Hero() {
 
           <h1
             id="hero-heading"
+            aria-label={HEADLINE_WORDS.join(' ')}
             className="mt-5 font-display text-[clamp(3rem,7.7vw+1rem,7.15rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
           >
             {HEADLINE_WORDS.map((word, index) => (
@@ -218,7 +219,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-[1.7] text-cream/85">
-            An editorial catalogue of {venues.length} architectural venues across {CITIES.length} Indian cities—from lakeside palaces to sunlit rooftops, priced transparently per plate.
+            {venues.length} venues across {CITIES.length} Indian cities, from lakeside palaces to rooftops, each with its price per plate.
           </p>
 
           <HeroSearch />
@@ -229,7 +230,7 @@ export function Hero() {
         <dl className="grid grid-cols-1 gap-6 border-t border-cream/25 pt-6 sm:grid-cols-3 lg:grid-cols-[repeat(3,1fr)_auto] lg:items-end">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">
-              Curated catalogue
+              In the catalogue
             </dt>
             <dd className="mt-1 font-display text-2xl font-normal text-cream [font-variant-numeric:lining-nums_tabular-nums]">
               {venues.length} venues
@@ -247,10 +248,10 @@ export function Hero() {
 
           <div>
             <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">
-              Transparent rates
+              Pricing
             </dt>
             <dd className="mt-1 font-display text-2xl font-normal text-cream">
-              Prices shown per plate
+              Shown per plate
             </dd>
           </div>
 

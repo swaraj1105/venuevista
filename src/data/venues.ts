@@ -194,7 +194,7 @@ export const venues = [
     venueType: 'Garden lawn',
     tagline: 'Expansive manicured lawns backed by the Aravalli foothills.',
     description:
-      'Five acres of tiered lawns and a sandstone pavilion designed for multi-day destination weddings and daytime sangeet brunches. Ample on-site parking and guest villas keep logistics effortless.',
+      'Five acres of tiered lawns and a sandstone pavilion designed for multi-day destination weddings and daytime sangeet brunches. On-site parking and guest villas keep logistics simple.',
     eventTypes: ['wedding', 'reception', 'engagement', 'birthday'],
     capacity: { min: 150, max: 900 },
     pricePerPlate: 1850,
@@ -229,7 +229,7 @@ export const venues = [
     venueType: 'Beach resort',
     tagline: 'Salt air, coconut palms, and a private timber deck over the surf.',
     description:
-      'A boutique coastal resort tucked behind a quiet headland with direct beach access and sea-breeze pavilions. Guests move effortlessly from sunset vows on the sand to candlelit dinners under the palms.',
+      'A boutique coastal resort tucked behind a quiet headland with direct beach access and sea-breeze pavilions. Guests can go from sunset vows on the sand to candlelit dinners under the palms.',
     eventTypes: ['wedding', 'reception', 'engagement', 'private-party'],
     capacity: { min: 40, max: 240 },
     pricePerPlate: 2900,
@@ -273,7 +273,7 @@ export const venues = [
     highlights: [
       'Riverfront dining verandah for 90',
       '12 restored heritage rooms',
-      'Curated coastal tasting menus',
+      'Coastal tasting menus',
     ],
     images: [
       {
@@ -517,7 +517,7 @@ export const venues = [
     city: 'Pune',
     area: 'Koregaon Park',
     venueType: 'Banquet hall',
-    tagline: 'Warm timber louvers, garden courtyards, and effortless city access.',
+    tagline: 'Warm timber louvers, garden courtyards, and easy city access.',
     description:
       'A boutique banquet space tucked along a tree-lined avenue in Koregaon Park, pairing an air-conditioned hall with a bamboo-shaded patio. Welcomes birthdays, engagements, and mid-sized corporate gatherings.',
     eventTypes: ['birthday', 'engagement', 'corporate', 'private-party'],

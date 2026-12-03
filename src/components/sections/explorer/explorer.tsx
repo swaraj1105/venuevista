@@ -117,8 +117,8 @@ export function Explorer() {
       <SectionHeading
         number="04"
         eyebrow="Venue catalogue"
-        title="Explore every room."
-        description="Filter by celebration format, city, guest count, and per-plate ceiling."
+        title="Browse all venues."
+        description="Filter by event type, city, guest count and maximum price per plate."
         headingId="explorer-heading"
       />
 

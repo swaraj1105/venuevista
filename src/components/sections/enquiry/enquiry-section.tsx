@@ -34,8 +34,8 @@ export function EnquirySection() {
           <SectionHeading
             number="09"
             eyebrow="Direct venue desk"
-            title="Tell us the date. We'll find the room."
-            description="Share your preferred property, date, and guest count. Your brief goes straight to our venue coordinators with an instant tracking reference."
+            title="Send an enquiry."
+            description="Tell us the venue, date and guest count. Your enquiry goes to the venue desk and you get a reference number straight away."
             headingId="enquire-heading"
             tone="forest"
           />
