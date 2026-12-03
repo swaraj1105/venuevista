@@ -32,7 +32,7 @@ export function EnquirySection() {
       <div className="bg-deep py-16 text-cream sm:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
           <SectionHeading
-            number="08"
+            number="09"
             eyebrow="Direct venue desk"
             title="Tell us the date. We'll find the room."
             description="Share your preferred property, date, and guest count. Your brief goes straight to our venue coordinators with an instant tracking reference."
