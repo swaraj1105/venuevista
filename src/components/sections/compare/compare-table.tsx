@@ -69,7 +69,7 @@ export function CompareTable() {
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
         <SectionHeading
-          number="04"
+          number="05"
           eyebrow="Side-by-side"
           title="Compare venues"
           description="Weigh capacities, per-plate rates, and included amenities across up to three shortlisted spaces."
