@@ -50,7 +50,7 @@ export default function HomePage() {
               number="06"
               eyebrow="Pricing & packages"
               title="Packages & budget estimator"
-              description="Model per-plate dining tiers and venue rental fees against your guest count before sending an enquiry."
+              description="Choose a venue, guest count and package to see an estimated total before you send an enquiry."
               headingId="packages-heading"
             />
 

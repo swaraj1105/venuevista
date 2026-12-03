@@ -31,7 +31,7 @@ export function SiteFooter() {
               Venue<span className="italic">Vista</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-[1.65] text-ink-2">
-              An editorial venue catalogue for Indian celebrations and gatherings, priced transparently per plate.
+              A venue catalogue for Indian weddings, events and gatherings, with prices per plate.
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export function SiteFooter() {
             href="#venues"
             className="inline-flex min-h-11 items-center text-ink-2 underline-offset-4 transition-colors hover:text-forest hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
           >
-            Photography via Unsplash · Credits in venue dossiers
+            Photography via Unsplash · Credits on each venue
           </a>
         </div>
       </div>

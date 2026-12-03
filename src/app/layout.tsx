@@ -17,15 +17,15 @@ const hankenGrotesk = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: 'VenueVista — Curated Event & Wedding Venues',
+    default: 'VenueVista: Event & Wedding Venues in India',
     template: '%s | VenueVista',
   },
   description:
-    'Discover, compare, and enquire about curated heritage palaces, coastal estates, and intimate celebration venues across India.',
+    'Browse, compare and enquire about wedding and event venues across India, from heritage palaces to beach resorts, with prices per plate.',
   openGraph: {
-    title: 'VenueVista — Curated Event & Wedding Venues',
+    title: 'VenueVista: Event & Wedding Venues in India',
     description:
-      'Discover, compare, and enquire about curated heritage palaces, coastal estates, and intimate celebration venues across India.',
+      'Browse, compare and enquire about wedding and event venues across India, from heritage palaces to beach resorts, with prices per plate.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'VenueVista',
