@@ -5,16 +5,20 @@ import { useLenis } from 'lenis/react';
 import { Check, Minus, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ArchImage } from '@/components/shared/arch-image';
+import { ComparePreview } from '@/components/sections/compare/compare-preview';
 import { SectionHeading } from '@/components/shared/section-heading';
 import { Button } from '@/components/ui/button';
 import { venues } from '@/data/venues';
-import { useCompare } from '@/hooks/use-compare';
+import { MAX_COMPARE_VENUES, useCompare } from '@/hooks/use-compare';
 import { useEnquiryIntent } from '@/hooks/use-enquiry-intent';
 import { formatINR } from '@/lib/format';
 import { spring } from '@/lib/motion';
 import { AMENITIES, type Amenity, type Venue } from '@/types/venue';
 
 const ALL_VENUES: readonly Venue[] = venues;
+
+// Three different cities, used for the sample table and the "Try with three examples" button.
+const EXAMPLE_VENUES: readonly Venue[] = ALL_VENUES.filter((venue) => venue.featured).slice(0, 3);
 
 const AMENITY_LABELS: Record<Amenity, string> = {
   parking: 'Parking',
@@ -30,7 +34,7 @@ const AMENITY_LABELS: Record<Amenity, string> = {
 };
 
 export function CompareTable() {
-  const { ids, remove } = useCompare();
+  const { ids, remove, toggle } = useCompare();
   const { selectVenueForEnquiry } = useEnquiryIntent();
   const lenis = useLenis();
 
@@ -48,6 +52,13 @@ export function CompareTable() {
     }
     return Math.min(...selectedVenues.map((venue) => venue.pricePerPlate));
   }, [selectedVenues]);
+
+  function handleTryExample() {
+    const open = MAX_COMPARE_VENUES - ids.length;
+    EXAMPLE_VENUES.filter((venue) => !ids.includes(venue.id))
+      .slice(0, open)
+      .forEach((venue) => toggle(venue.id));
+  }
 
   function handleBrowseExplorer() {
     const target = document.getElementById('explorer');
@@ -77,27 +88,12 @@ export function CompareTable() {
         />
 
         {selectedVenues.length < 2 ? (
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-y border-line py-8 sm:flex-row sm:items-center">
-            <div className="space-y-1">
-              <p className="text-base text-ink-2">
-                Choose two or three venues in the explorer.
-              </p>
-              {selectedVenues.length === 1 ? (
-                <p className="text-sm text-ink-3">
-                  {selectedVenues[0].name} is shortlisted &mdash; select at least
-                  one more venue to compare side by side.
-                </p>
-              ) : null}
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleBrowseExplorer}
-              className="border-line-strong bg-transparent text-ink hover:bg-paper-2"
-            >
-              Browse explorer
-            </Button>
-          </div>
+          <ComparePreview
+            sampleVenues={EXAMPLE_VENUES}
+            shortlistedName={selectedVenues[0]?.name ?? null}
+            onBrowse={handleBrowseExplorer}
+            onTryExample={handleTryExample}
+          />
         ) : (
           <div className="mt-10 overflow-x-auto scroll-pl-36 snap-x snap-proximity border-y border-line sm:scroll-pl-44">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
