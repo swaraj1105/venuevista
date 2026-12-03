@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* dark: follows the .dark class on <html> (set by next-themes), not only the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --paper: #F6F1E7;
   --paper-2: #EFE7D8;
@@ -17,6 +20,12 @@
   --line-strong: #B9AE97;
   --error: #A3342B;
   --success: #2F6B4F;
+
+  /* Fixed colours that do NOT change with the theme: for surfaces that are always dark
+     (hero photo, How it works, enquiry band). */
+  --cream: #F6F1E7;
+  --cream-2: #EFE7D8;
+  --deep: #1F3A2E;
 
   /* shadcn semantic variables: keep their names, change only the values */
   --background: var(--paper);
@@ -75,6 +84,9 @@
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-deep: var(--deep);
   --color-forest: var(--forest);
   --color-forest-2: var(--forest-2);
   --color-brass: var(--brass);
@@ -128,6 +140,29 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Dark theme: same tokens, new values. "paper" becomes the dark page, "ink" the light text.
+   --forest is the accent: a deep green in light mode, a soft sage in dark mode so buttons
+   and links stay readable. */
+.dark {
+  color-scheme: dark;
+  --paper: #12110E;
+  --paper-2: #1A1814;
+  --ink: #F1EBDD;
+  --ink-2: #CFC7B6;
+  --ink-3: #ADA593;
+  --forest: #8DBBA0;
+  --forest-2: #A9D0BB;
+  --brass: #C9A24D;
+  --brass-deep: #D9B766;
+  --brass-light: #D9B766;
+  --line: #2C2923;
+  --line-strong: #4A4538;
+  --error: #E8897F;
+  --success: #6FBF97;
+  --input: #6E6858;
+  --shadow-float: 0 18px 40px -24px rgb(0 0 0 / 0.8);
 }
 
 /* Infinite Moving Cards (Aceternity UI). Direction is normal|reverse, set per instance. */

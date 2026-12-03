@@ -29,7 +29,7 @@ export function EnquirySection() {
       aria-labelledby="enquire-heading"
       className="scroll-mt-24 border-t border-line"
     >
-      <div className="bg-forest py-16 text-paper sm:py-20">
+      <div className="bg-deep py-16 text-cream sm:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
           <SectionHeading
             number="08"
