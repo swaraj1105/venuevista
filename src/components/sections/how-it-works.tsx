@@ -17,25 +17,25 @@ const STEPS: readonly StepItem[] = [
     number: '01',
     title: 'Explore and filter',
     lineOne:
-      'Narrow 15 vetted spaces by celebration format, city, guest count, and per-plate ceiling.',
+      'Filter 15 venues by event type, city, guest count and price per plate.',
     lineTwo:
-      'Inspect capacities, layouts, and verified photography in a single calm view.',
+      'See each venue\'s capacity, layout and photos in one place.',
   },
   {
     number: '02',
     title: 'Compare and estimate',
     lineOne:
-      'Place up to three shortlisted rooms side by side to weigh amenities and rental fees.',
+      'Put up to three venues side by side and check capacity, amenities and rental fees.',
     lineTwo:
-      'Model Intimate, Signature, or Grand catering tiers against your target budget.',
+      'Try the Intimate, Signature and Grand packages against your budget.',
   },
   {
     number: '03',
     title: 'Send one enquiry',
     lineOne:
-      'Submit your preferred date, guest count, and venue selection through one concise brief.',
+      'Fill in one short form with your date, guest count and venue.',
     lineTwo:
-      'Receive an instant booking reference while our venue desk confirms availability.',
+      'You get a reference number straight away, and the venue desk confirms availability.',
   },
 ] as const;
 
@@ -63,8 +63,8 @@ export function HowItWorks() {
             <SectionHeading
               number="07"
               eyebrow="How it works"
-              title="Three quiet steps."
-              description="Designed to replace endless broker calls with transparent figures and a single enquiry."
+              title="Search, compare, enquire."
+              description="One enquiry takes the place of calling each venue separately."
               headingId="how-it-works-heading"
               tone="forest"
             />

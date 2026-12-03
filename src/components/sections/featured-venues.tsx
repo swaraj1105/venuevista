@@ -65,8 +65,8 @@ export function FeaturedVenues() {
         <SectionHeading
           number="03"
           eyebrow="Featured venues"
-          title="Four rooms of note."
-          description="Editorial selections across lakefronts, coastlines, and heritage courtyards—inspect highlights on the page or open the full dossier."
+          title="Four venues to start with."
+          description="A lakeside palace, a sea-view banquet hall, a heritage haveli and a beach resort. Read the highlights here or open the full details."
           headingId="featured-venues-heading"
         />
 
