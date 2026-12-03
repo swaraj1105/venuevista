@@ -47,7 +47,7 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
             <SectionHeading
-              number="05"
+              number="06"
               eyebrow="Pricing & packages"
               title="Packages & budget estimator"
               description="Model per-plate dining tiers and venue rental fees against your guest count before sending an enquiry."
