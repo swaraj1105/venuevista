@@ -71,24 +71,24 @@ function HeroSearch() {
       initial={{ opacity: 1, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: dur.enter, delay: 0.18, ease: ease.out }}
-      className="mt-10 rounded-2xl border border-paper/25 bg-paper/10 p-5 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.6)] backdrop-blur-md md:p-6"
+      className="mt-10 rounded-2xl border border-cream/25 bg-cream/10 p-5 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.6)] backdrop-blur-md md:p-6"
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.85fr_auto] lg:items-end">
         <div className="flex flex-col gap-2">
           <Label
             htmlFor="hero-event-type"
-            className="block text-xs font-semibold uppercase tracking-[0.16em] text-paper/80"
+            className="block text-xs font-semibold uppercase tracking-[0.16em] text-cream/80"
           >
             Event type
           </Label>
           <Select value={eventType} onValueChange={setEventType}>
             <SelectTrigger
               id="hero-event-type"
-              className="h-11 w-full rounded-none border-0 border-b border-paper/50 bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-paper shadow-none focus-visible:border-paper focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper [&_svg]:text-paper/80 [&_[data-slot=select-value]]:text-paper"
+              className="h-11 w-full rounded-none border-0 border-b border-cream/50 bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-cream shadow-none focus-visible:border-cream focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream [&_svg]:text-cream/80 [&_[data-slot=select-value]]:text-cream"
             >
               <SelectValue placeholder="Any event" />
             </SelectTrigger>
-            <SelectContent className="border-line bg-paper text-ink">
+            <SelectContent className="border-line bg-cream text-ink">
               <SelectItem value="all">Any event</SelectItem>
               {EVENT_TYPES.map((type) => (
                 <SelectItem key={type} value={type}>
@@ -102,18 +102,18 @@ function HeroSearch() {
         <div className="flex flex-col gap-2">
           <Label
             htmlFor="hero-city"
-            className="block text-xs font-semibold uppercase tracking-[0.16em] text-paper/80"
+            className="block text-xs font-semibold uppercase tracking-[0.16em] text-cream/80"
           >
             City
           </Label>
           <Select value={city} onValueChange={setCity}>
             <SelectTrigger
               id="hero-city"
-              className="h-11 w-full rounded-none border-0 border-b border-paper/50 bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-paper shadow-none focus-visible:border-paper focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper [&_svg]:text-paper/80 [&_[data-slot=select-value]]:text-paper"
+              className="h-11 w-full rounded-none border-0 border-b border-cream/50 bg-transparent! dark:bg-transparent! dark:hover:bg-transparent! data-[size=default]:h-11 px-0 text-base text-cream shadow-none focus-visible:border-cream focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream [&_svg]:text-cream/80 [&_[data-slot=select-value]]:text-cream"
             >
               <SelectValue placeholder="All cities" />
             </SelectTrigger>
-            <SelectContent className="border-line bg-paper text-ink">
+            <SelectContent className="border-line bg-cream text-ink">
               <SelectItem value="all">All cities</SelectItem>
               {CITIES.map((cityName) => (
                 <SelectItem key={cityName} value={cityName}>
@@ -127,7 +127,7 @@ function HeroSearch() {
         <div className="flex flex-col gap-2">
           <Label
             htmlFor="hero-guests"
-            className="block text-xs font-semibold uppercase tracking-[0.16em] text-paper/80"
+            className="block text-xs font-semibold uppercase tracking-[0.16em] text-cream/80"
           >
             Guests
           </Label>
@@ -140,13 +140,13 @@ function HeroSearch() {
             placeholder="e.g. 150"
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className="h-11 rounded-none border-0 border-b border-paper/50 bg-transparent! dark:bg-transparent! px-0 text-base text-paper placeholder:text-paper/60 focus-visible:border-paper focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+            className="h-11 rounded-none border-0 border-b border-cream/50 bg-transparent! dark:bg-transparent! px-0 text-base text-cream placeholder:text-cream/60 focus-visible:border-cream focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
           />
         </div>
 
         <Button
           type="submit"
-          className="min-h-11 w-full rounded-full bg-paper px-7 text-sm font-medium text-forest hover:bg-white md:col-span-2 lg:col-span-1 lg:w-auto"
+          className="min-h-11 w-full rounded-full bg-cream px-7 text-sm font-medium text-deep hover:bg-white md:col-span-2 lg:col-span-1 lg:w-auto"
         >
           Find venues
         </Button>
@@ -162,9 +162,9 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-forest text-paper"
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-deep text-cream"
     >
-      {/* Photo, with a slow zoom. bg-forest above keeps the text readable if it fails to load. */}
+      {/* Photo, with a slow zoom. bg-deep above keeps the text readable if it fails to load. */}
       <motion.div
         aria-hidden="true"
         className="absolute inset-0 -z-20"
@@ -194,7 +194,7 @@ export function Hero() {
 
           <h1
             id="hero-heading"
-            className="mt-5 font-display text-[clamp(3rem,7.7vw+1rem,7.15rem)] font-light leading-[0.95] tracking-[-0.02em] text-paper"
+            className="mt-5 font-display text-[clamp(3rem,7.7vw+1rem,7.15rem)] font-light leading-[0.95] tracking-[-0.02em] text-cream"
           >
             {HEADLINE_WORDS.map((word, index) => (
               <span
@@ -217,7 +217,7 @@ export function Hero() {
             ))}
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-[1.7] text-paper/85">
+          <p className="mt-6 max-w-xl text-lg leading-[1.7] text-cream/85">
             An editorial catalogue of {venues.length} architectural venues across {CITIES.length} Indian cities—from lakeside palaces to sunlit rooftops, priced transparently per plate.
           </p>
 
@@ -226,37 +226,37 @@ export function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-8 md:px-8 lg:px-12">
-        <dl className="grid grid-cols-1 gap-6 border-t border-paper/25 pt-6 sm:grid-cols-3 lg:grid-cols-[repeat(3,1fr)_auto] lg:items-end">
+        <dl className="grid grid-cols-1 gap-6 border-t border-cream/25 pt-6 sm:grid-cols-3 lg:grid-cols-[repeat(3,1fr)_auto] lg:items-end">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/70">
+            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">
               Curated catalogue
             </dt>
-            <dd className="mt-1 font-display text-2xl font-normal text-paper [font-variant-numeric:lining-nums_tabular-nums]">
+            <dd className="mt-1 font-display text-2xl font-normal text-cream [font-variant-numeric:lining-nums_tabular-nums]">
               {venues.length} venues
             </dd>
           </div>
 
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/70">
+            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">
               Destinations
             </dt>
-            <dd className="mt-1 font-display text-2xl font-normal text-paper [font-variant-numeric:lining-nums_tabular-nums]">
+            <dd className="mt-1 font-display text-2xl font-normal text-cream [font-variant-numeric:lining-nums_tabular-nums]">
               {CITIES.length} cities
             </dd>
           </div>
 
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/70">
+            <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">
               Transparent rates
             </dt>
-            <dd className="mt-1 font-display text-2xl font-normal text-paper">
+            <dd className="mt-1 font-display text-2xl font-normal text-cream">
               Prices shown per plate
             </dd>
           </div>
 
           <div className="sm:col-span-3 lg:col-span-1 lg:text-right">
             <dt className="sr-only">Photo</dt>
-            <dd className="text-xs uppercase tracking-[0.16em] text-paper/70">
+            <dd className="text-xs uppercase tracking-[0.16em] text-cream/70">
               Pictured: {heroVenue.name}
             </dd>
           </div>

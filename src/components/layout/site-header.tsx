@@ -12,6 +12,7 @@ import {
   NavbarButton,
   NavbarLogo,
 } from "@/components/ui/resizable-navbar";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { MAX_COMPARE_VENUES, useCompare } from "@/hooks/use-compare";
 
 const NAV_ITEMS = [
@@ -33,6 +34,7 @@ export function SiteHeader() {
         <NavbarLogo />
         <NavItems items={NAV_ITEMS} />
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <NavbarButton href="#compare" variant="secondary">
             <span>Compare</span>
             {compareCount > 0 && (
@@ -51,10 +53,13 @@ export function SiteHeader() {
       <MobileNav>
         <MobileNavHeader>
           <NavbarLogo />
-          <MobileNavToggle
-            isOpen={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <MobileNavToggle
+              isOpen={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            />
+          </div>
         </MobileNavHeader>
 
         <MobileNavMenu

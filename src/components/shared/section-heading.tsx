@@ -46,7 +46,7 @@ export function SectionHeading({
       <motion.h2
         id={headingId}
         className={`mt-6 font-display text-[clamp(2.25rem,5vw,4.5rem)] font-light leading-[1.02] tracking-[-0.015em] ${
-          isForest ? 'text-paper' : 'text-ink'
+          isForest ? 'text-cream' : 'text-ink'
         }`}
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -59,7 +59,7 @@ export function SectionHeading({
       {description ? (
         <motion.p
           className={`mt-4 max-w-2xl text-lg leading-[1.7] ${
-            isForest ? 'text-paper-2' : 'text-ink-2'
+            isForest ? 'text-cream-2' : 'text-ink-2'
           }`}
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
