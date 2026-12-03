@@ -91,7 +91,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         damping: 42,
       }}
       style={{
-        minWidth: "780px",
+        minWidth: "900px",
       }}
       className={cn(
         "relative z-[60] mx-auto hidden w-full max-w-[var(--container)] flex-row items-center justify-between self-start rounded-full border border-transparent bg-transparent px-5 py-2.5 transition-colors lg:flex",
@@ -112,7 +112,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
       aria-label="Primary"
       onMouseLeave={() => setHovered(null)}
       className={cn(
-        "pointer-events-none absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-1 text-sm font-medium lg:flex",
+        "hidden min-w-0 flex-1 flex-row items-center justify-center space-x-0 text-sm font-medium lg:flex",
         className,
       )}
     >
@@ -122,7 +122,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           href={item.link}
           onMouseEnter={() => setHovered(idx)}
           onClick={onItemClick}
-          className="pointer-events-auto relative px-4 py-2 text-ink/85 transition-colors hover:text-ink"
+          className="relative px-3 py-2 text-ink/85 transition-colors hover:text-ink"
         >
           {hovered === idx && (
             <motion.div
