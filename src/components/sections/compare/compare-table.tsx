@@ -99,7 +99,7 @@ export function CompareTable() {
             </Button>
           </div>
         ) : (
-          <div className="mt-10 overflow-x-auto scroll-pl-36 snap-x snap-proximity border-y border-line sm:scroll-pl-44">
+          <div className="mt-10 overflow-x-auto scroll-pl-36 snap-x snap-proximity border-y border-line [contain:paint] sm:scroll-pl-44">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">
                 Side-by-side comparison of selected venues
