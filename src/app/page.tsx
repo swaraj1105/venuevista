@@ -10,8 +10,7 @@ import { GridSkeleton } from '@/components/sections/explorer/grid-skeleton';
 import { FeaturedVenues } from '@/components/sections/featured-venues';
 import { Hero } from '@/components/sections/hero';
 import { HowItWorks } from '@/components/sections/how-it-works';
-import { BudgetEstimator } from '@/components/sections/pricing/budget-estimator';
-import { Packages } from '@/components/sections/pricing/packages';
+import { PricingPanel } from '@/components/sections/pricing/pricing-panel';
 import { Testimonials } from '@/components/sections/testimonials';
 import { SectionHeading } from '@/components/shared/section-heading';
 
@@ -54,14 +53,7 @@ export default function HomePage() {
               headingId="packages-heading"
             />
 
-            <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-              <div className="order-2 lg:order-1 lg:col-span-6">
-                <Packages />
-              </div>
-              <div className="order-1 lg:order-2 lg:col-span-6">
-                <BudgetEstimator />
-              </div>
-            </div>
+            <PricingPanel />
           </div>
         </section>
 
