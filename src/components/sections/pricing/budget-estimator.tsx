@@ -29,16 +29,24 @@ import {
 const INITIAL_VENUE = venues[0];
 const INITIAL_GUESTS = clampGuests(150, INITIAL_VENUE.capacity);
 
-export function BudgetEstimator() {
+interface BudgetEstimatorProps {
+  venueId: string;
+  onVenueChange: (venueId: string) => void;
+  tierId: PackageTierId;
+  onTierChange: (tierId: PackageTierId) => void;
+}
+
+export function BudgetEstimator({
+  venueId: selectedVenueId,
+  onVenueChange,
+  tierId,
+  onTierChange,
+}: BudgetEstimatorProps) {
   const { selectVenueForEnquiry } = useEnquiryIntent();
   const shouldReduceMotion = useReducedMotion();
 
-  const [selectedVenueId, setSelectedVenueId] = useState<string>(
-    INITIAL_VENUE.id,
-  );
   const [guests, setGuests] = useState<number>(INITIAL_GUESTS);
   const [guestInput, setGuestInput] = useState<string>(String(INITIAL_GUESTS));
-  const [tierId, setTierId] = useState<PackageTierId>('signature');
   const [targetBudgetInput, setTargetBudgetInput] = useState<string>('');
 
   const selectedVenue = useMemo(
@@ -94,7 +102,7 @@ export function BudgetEstimator() {
     const nextVenue =
       venues.find((venue) => venue.id === nextVenueId) ?? INITIAL_VENUE;
     const clamped = clampGuests(guests, nextVenue.capacity);
-    setSelectedVenueId(nextVenue.id);
+    onVenueChange(nextVenue.id);
     setGuests(clamped);
     setGuestInput(String(clamped));
   }
@@ -133,7 +141,7 @@ export function BudgetEstimator() {
       nextValue === 'signature' ||
       nextValue === 'grand'
     ) {
-      setTierId(nextValue);
+      onTierChange(nextValue);
     }
   }
 
